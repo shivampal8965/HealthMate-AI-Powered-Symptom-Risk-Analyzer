@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row align-items-center">
+    <div class="col-md-7">
+        <h2 class="fw-bold text-primary mb-3">
+            Welcome, {{ username }}!
+        </h2>
+        <p class="lead">
+            Take charge of your health with <strong>HealthMate</strong> –
+            your <strong>AI-powered Symptom &amp; Risk Analyzer</strong>.
+            Describe your symptoms to get a quick, intelligent risk evaluation
+            and self-care insights.
+        </p>
+
+        <div class="alert alert-warning small">
+            ⚠ This tool provides preliminary health information only.
+            Always consult a certified medical professional for diagnosis or treatment.
+        </div>
+
+        <a href="{{ url_for('analyze') }}" class="btn btn-primary btn-lg">
+            Analyze Symptoms
+        </a>
+
+        <hr class="my-4">
+
+        <h4 class="fw-bold mb-3">How It Works</h4>
+        <ol class="how-it-works">
+            <li><strong>Enter your symptoms</strong> in simple language.</li>
+            <li><strong>AI analyzes</strong> your inputs based on health patterns.</li>
+            <li><strong>Receive a risk report</strong> with guidance &amp; precautions.</li>
+        </ol>
+    </div>
+
+    <div class="col-md-5 text-center mt-4 mt-md-0">
+        <div class="doctor-card">
+            <img src="https://images.pexels.com/photos/8376234/pexels-photo-8376234.jpeg"
+                 alt="Doctor"
+                 class="img-fluid rounded-4 shadow-sm doctor-img">
+        </div>
+    </div>
+</div>
+
+<section class="mt-5">
+    <h3 class="text-center fw-bold mb-4">Why Choose HealthMate?</h3>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="info-card h-100 text-center">
+                <h5 class="fw-bold text-primary mb-2">AI-Powered Analysis</h5>
+                <p>
+                    Get intelligent symptom assessment using simple,
+                    easy-to-use AI logic that can be upgraded with real ML models.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card h-100 text-center">
+                <h5 class="fw-bold text-primary mb-2">Privacy First</h5>
+                <p>
+                    Your health inputs are processed securely and are not shared
+                    with third parties in this demo application.
+                </p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="info-card h-100 text-center">
+                <h5 class="fw-bold text-primary mb-2">Instant Insights</h5>
+                <p>
+                    Receive clear, understandable risk levels and guidance
+                    in just a few seconds.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HealthMate{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-section">
+
+    <h2 class="dashboard-title">Welcome, {{ user.name }}</h2>
+
+    <p class="dashboard-text">
+        You’re now using HealthMate, your smart health companion designed to assist in early symptom analysis and risk estimation.
+Simply describe your symptoms, and our AI model will analyze patterns, evaluate risk levels (Low, Moderate, or High), and provide helpful self-care suggestions.
+    </p>
+
+    <a class="btn" href="{{ url_for('analyze') }}">
+        Analyze Symptoms
+    </a>
+
+</section>
+
+{% endblock %}

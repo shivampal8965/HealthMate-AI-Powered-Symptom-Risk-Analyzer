@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}HealthMate — Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    {% if user %}
+      <h1>Welcome, {{ user.name }}!</h1>
+      <p>
+        Take charge of your health with <strong>HealthMate – your AI-powered Symptom & Risk Analyzer.</strong>
+        Describe your symptoms to get a quick, intelligent risk evaluation and self-care insights.
+      </p>
+      <p class="disclaimer">
+        ⚠️ This tool provides preliminary health information. Always consult a certified medical professional for diagnosis.
+      </p>
+      <a class="btn" href="{{ url_for('analyze') }}">Analyze Symptoms</a>
+    {% else %}
+      <h1>AI-Powered Symptom & Risk Analyzer</h1>
+      <p>
+        Your personal AI Health Assistant that helps you understand possible risks based on your symptoms.
+        Get instant, data-driven insights — anytime, anywhere.
+      </p>
+      <a class="btn" href="{{ url_for('signup') }}">Get Started</a>
+    {% endif %}
+  </div>
+
+  <div class="hero-image">
+    <img class="profile-main" src="{{ url_for('static', filename='images/doctor.jpg') }}" alt="HealthMate AI Assistant">
+  </div>
+</section>
+
+<section class="features">
+  <h2>Why Choose HealthMate?</h2>
+  <div class="feature-grid">
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/ai-analysis.jpg') }}" alt="AI Analysis">
+      <h3>AI-Powered Analysis</h3>
+      <p>Get intelligent symptom assessment using advanced AI and health data patterns.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/secure.jpg') }}" alt="Secure">
+      <h3>Privacy First</h3>
+      <p>Your health data is stored securely and never shared without your consent.</p>
+    </div>
+    <div class="feature">
+      <img src="{{ url_for('static', filename='images/insights.jpg') }}" alt="Insights">
+      <h3>Instant Insights</h3>
+      <p>Receive easy-to-understand reports and guidance for better health awareness.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

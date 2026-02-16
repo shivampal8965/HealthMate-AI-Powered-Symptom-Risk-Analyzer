@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Analyze — HealthMate{% endblock %}
+
+{% block content %}
+
+<section class="analyze-section">
+
+    <h2 class="analyze-title">AI Symptom & Risk Analyzer</h2>
+
+    <!-- Analysis Form -->
+    <form method="POST" class="analyze-form">
+
+        <label for="age">Age</label>
+        <input
+            type="number"
+            id="age"
+            name="age"
+            min="0"
+            max="120"
+            placeholder="Enter your age"
+            required
+        >
+
+        <label for="symptoms">Symptoms (comma-separated)</label>
+        <textarea
+            id="symptoms"
+            name="symptoms"
+            rows="4"
+            placeholder="e.g., fever, cough, headache"
+            required
+        ></textarea>
+
+        <button type="submit" class="btn">Run Analysis</button>
+    </form>
+
+    <!-- Display Result -->
+    {% if result %}
+    <div class="card result">
+        <h3>
+            Estimated Risk:
+            <span class="badge {{ result.risk|lower }}">{{ result.risk }}</span>
+        </h3>
+
+        <p>{{ result.advice }}</p>
+        <small>Generated at {{ result.timestamp }}</small>
+    </div>
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>{% block title %}HealthMate{% endblock %}</title>
+
+    <!-- SEO -->
+    <meta name="description" content="HealthMate – AI-based symptom & risk analyzer">
+    <meta name="keywords" content="HealthMate, AI healthcare, symptom analyzer, risk prediction">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ===== HEADER / NAVBAR ===== -->
+    <header class="site-header">
+        <div class="nav container">
+
+            <a class="brand" href="{{ url_for('index') }}">HealthMate</a>
+
+            <nav aria-label="Main Navigation">
+                <a href="{{ url_for('index') }}">Home</a>
+
+                {% if user %}
+                    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+                    <a href="{{ url_for('analyze') }}">Analyze</a>
+                    <a href="{{ url_for('logout') }}">Logout</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}">Login</a>
+                    <a href="{{ url_for('signup') }}">Signup</a>
+                    <a href="{{ url_for('contact') }}">Contact</a>
+                    <a href="{{ url_for('home') }}">Home</a>
+                    <a href="{{ url_for('result') }}">Result</a>
+
+                {% endif %}
+            </nav>
+
+        </div>
+    </header>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container">
+
+        <!-- Flash Message Renderer -->
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+            {% if msgs %}
+                <div class="flashes">
+                    {% for cat, msg in msgs %}
+                        <div class="flash {{ cat }}">{{ msg }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+        © {{ current_year }} HealthMate — All rights reserved.
+    </footer>
+
+    <!-- JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+</body>
+</html>
